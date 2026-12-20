@@ -1,0 +1,80 @@
+local Fluent = loadstring(game:HttpGet("https://raw.githubusercontent.com/mods2077/Api/refs/heads/main/FluentV5.lua"))()
+
+local Config = {
+    ConfigName = "profile1",
+    Theme = "Cyberpunk",
+    Accent = Color3.fromRGB(255, 60, 120),
+    Rainbow = false,
+}
+
+local Window = Fluent:CreateWindow({
+    Title = "My Hub",
+    SubTitle = "v1.0",
+    TabWidth = 160,
+    Size = UDim2.fromOffset(580, 460),
+    Acrylic = true,
+    Theme = Config.Theme,
+    MinimizeKey = Enum.KeyCode.LeftControl,
+})
+
+local Tab = Window:AddTab({
+    Title = "Main",
+    Icon = "home",
+})
+
+Tab:AddToggle("esp_enabled", {
+    Title = "ESP",
+    Default = false,
+    Callback = function(Value)
+        print("ESP:", Value)
+    end,
+})
+
+Tab:AddSlider("fov_size", {
+    Title = "FOV Size",
+    Default = 90,
+    Min = 10,
+    Max = 180,
+    Rounding = 0,
+    Callback = function(Value)
+        print("FOV:", Value)
+    end,
+})
+
+Tab:AddDropdown("ThemeSelect", {
+    Title = "Theme",
+    Values = {
+        "LiquidGlass", "Dark", "Darker", "Light", "Slate",
+        "Mocha", "Sky", "Aqua", "Midnight", "Emerald",
+        "Lime", "Yellow", "Solar", "Orange", "Red",
+        "Crimson", "Pink", "Rose", "Amethyst", "Violet",
+        "Cyberpunk", "Nord", "Dracula", "Forest", "Ocean",
+        "Sunset",
+    },
+    Multi = false,
+    Default = Config.Theme,
+    Callback = function(Value)
+        Fluent:SetTheme(Value)
+    end,
+})
+
+Tab:AddButton({
+    Title = "Lưu cấu hình",
+    Description = "Lưu ESP / FOV / Theme vào " .. Config.ConfigName,
+    Callback = function()
+        Fluent:SaveConfig(Config.ConfigName)
+    end,
+})
+
+local ConfigPath = "FluentConfigs/" .. Config.ConfigName .. ".json"
+if type(isfile) == "function" and isfile(ConfigPath) then
+    Fluent:LoadConfig(Config.ConfigName)
+end
+
+if Config.Rainbow then
+    Fluent:ToggleRainbowAccent(true, 10)
+else
+    Fluent:SetAccentColor(Config.Accent)
+end
+
+Window:SelectTab(1)
