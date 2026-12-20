@@ -3,9 +3,6 @@ Fluent rewrite
 Work 100%
 Fix some bug, add some features
 
-local Fluent = loadstring(game:HttpGet("https://raw.githubusercontent.com/mods2077/Api/refs/heads/main/FluentV5.lua"))()
-
-
 
 
 
